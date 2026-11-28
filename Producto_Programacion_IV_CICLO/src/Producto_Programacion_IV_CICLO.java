@@ -50,8 +50,16 @@ public class Producto_Programacion_IV_CICLO {
             System.out.println("Error controlado correctamente: " + e.getMessage());
         }
         
-        System.out.println("\n INVENTARIO FINAL AL CIERRE DEL DIA ");
+        System.out.println("\nHISTORIAL DE MOVIMIENTOS");
+        miInventario.mostrarHistorialMovimientos();
+        
+        System.out.println("\nINVENTARIO FINAL AL CIERRE DEL DIA ");
         miInventario.mostrarInventario();
+        
+        System.out.println("\nDATOS DE PROVEEDORES");
+        provLocal.mostrarDatos();
+        System.out.println("\n");
+        provExpress.mostrarDatos();
     }
     
 }
