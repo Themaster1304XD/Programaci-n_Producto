@@ -12,7 +12,7 @@ public class EntradaInventario extends Movimiento{
     }
     public void setProveedor(Proveedor proveedor) {
         if (proveedor == null) {
-             throw new IllegalArgumentException("Proveedor no puede estar vacío");
+             throw new IllegalArgumentException("Proveedor no puede estar vacio");
         }
         this.proveedor=proveedor;
     }
@@ -20,15 +20,17 @@ public class EntradaInventario extends Movimiento{
         return estadoVerificado;
     }
     public void setEstadoVerificado(String estadoVerificado) {
-    if(estadoVerificado!= null && (estadoVerificado.equals("Optimo") || estadoVerificado.equals("Defectuoso") || estadoVerificado.equals("Merma"))) {
-        this.estadoVerificado = estadoVerificado;
-    } else {
-        throw new IllegalArgumentException("Estado no valido. Use: Optimo, Defectuoso o Merma");
-    }
+        if(estadoVerificado!= null && (estadoVerificado.equals("Optimo") || estadoVerificado.equals("Defectuoso") || estadoVerificado.equals("Merma"))) {
+            this.estadoVerificado = estadoVerificado;
+        } else {
+            throw new IllegalArgumentException("Estado no valido. Use: Optimo, Defectuoso o Merma");
+        }
     }
     public void procesarEntrada(){
         if (producto!=null && "Optimo".equalsIgnoreCase(this.estadoVerificado) ){
             producto.setStock(producto.getStock() + getCantidad());
+        } else if (producto != null){
+            System.out.println("Mercaderia no agregada al stock vendible por estado: " + estadoVerificado);
         }
     }
     @Override
