@@ -18,6 +18,8 @@ public class Proveedor {
         setCodigo(codigo);
         setNombreEmpresa(nombreEmpresa);
         setRuc(ruc);
+        this.telefono = "No registrado";
+        this.direccion = "No registrado";
     }
     public String getCodigo(){
         return codigo;
