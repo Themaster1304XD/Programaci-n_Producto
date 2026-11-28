@@ -41,6 +41,15 @@ public class Producto_Programacion_IV_CICLO {
         miInventario.registrarMovimiento(mermaHuevos); 
         System.out.println("Motivo del descarte: " + mermaHuevos.getMotivoRechazo());
         
+        //Caso 4: Prueba de error controlado con try-catch
+        System.out.println("\nPRUEBA DE VALIDACION (ERROR CONTROLADO)");
+        try{
+            SalidaInventario salidaInvalida = new SalidaInventario(202, 999, "28/11/2026", huevos);
+            salidaInvalida.ejecutarSalida();
+        } catch (IllegalArgumentException e){
+            System.out.println("Error controlado correctamente: " + e.getMessage());
+        }
+        
         System.out.println("\n INVENTARIO FINAL AL CIERRE DEL DIA ");
         miInventario.mostrarInventario();
     }
