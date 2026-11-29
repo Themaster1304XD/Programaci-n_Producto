@@ -9,7 +9,7 @@ public class Producto {
     private double precioVenta;
     private Categoria categoria;
     
-    public Producto(int codigo, String nombre, String descripcion, String unidad, int stock, String estado, double precioCompra, double precioVenta){
+    public Producto(int codigo, String nombre, String descripcion, String unidad, int stock, String estado, double precioCompra, double precioVenta, Categoria categoria){
         this.codigo = codigo;
         setNombre(nombre);
         setDescripcion(descripcion);
@@ -18,6 +18,7 @@ public class Producto {
         setEstado(estado);
         setPrecioCompra(precioCompra);
         setPrecioVenta(precioVenta);
+        setCategoria(categoria);
     }
 
     public int getCodigo() {
