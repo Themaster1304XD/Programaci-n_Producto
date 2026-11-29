@@ -11,8 +11,11 @@ public class Producto_Programacion_IV_CICLO {
         Proveedor provLocal = new Proveedor("P001", "Distribuidora del Norte", "10203040501", "987654321", "Av. Pacifico");
         Proveedor provExpress = new Proveedor("P002", "Abarrotes Santa Rosa", "10987654321" );
         
-        Producto fideos = new Producto(1, "Fideos Anita", "Paquete 500g", "Paquete", 50, "Optimo", 2.50, 3.50);
-        Producto huevos = new Producto(2, "Huevos La Calera", "Plancha x30", "Plancha", 20, "Optimo", 12.00, 15.00);
+        Categoria catAbarrotes = new Categoria("CAT-01", "Abarrotes", "Pastas y productos secos");
+        Categoria catFrescos = new Categoria("CAT-02", "Frescos", "Huevos y consumo diario");
+
+        Producto fideos = new Producto(1, "Fideos Anita", "Paquete 500g", "Paquete", 50, "Optimo", 2.50, 3.50, catAbarrotes);
+        Producto huevos = new Producto(2, "Huevos La Calera", "Plancha x30", "Plancha", 20, "Optimo", 12.00, 15.00, catFrescos);
         
         miInventario.registrarProducto(fideos);
         miInventario.registrarProducto(huevos);
