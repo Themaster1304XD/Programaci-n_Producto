@@ -1,4 +1,4 @@
-public class SalidaInventario extends Movimiento {
+public class SalidaInventario extends Movimiento implements Reportable {
     
     private String destino;
     
@@ -46,5 +46,17 @@ public class SalidaInventario extends Movimiento {
     @Override
     public void procesar(){
         ejecutarSalida();
+    }
+    @Override
+    public boolean validarRegistro(){
+        return producto!=null && cantidad>0 && destino!=null && !destino.trim().isEmpty();
+    }
+    @Override 
+    public String generarReporte(){
+        String destinoSeguro="N/A";
+        if(destino!=null && !destino.trim().isEmpty()){
+            destinoSeguro=destino.trim();
+        }
+        return "Reporte Salida#"+codigo+" - Fecha: "+fecha+" - Destino: "+destinoSeguro+" - Cantidad: "+cantidad;
     }
 }
