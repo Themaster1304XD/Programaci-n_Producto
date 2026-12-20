@@ -1,4 +1,4 @@
-public class Movimiento {
+public abstract class Movimiento {
     protected int codigo; 
     protected String fecha;
     protected int cantidad;
@@ -56,4 +56,6 @@ public class Movimiento {
         System.out.println("Movimiento #" + codigo + " | Fecha: " + fecha + 
                 " | Producto: " + producto.getNombre() + " | Cant: " + cantidad);
     }
+    
+    public abstract void procesar();
 }

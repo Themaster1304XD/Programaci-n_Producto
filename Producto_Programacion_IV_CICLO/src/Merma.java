@@ -30,4 +30,8 @@ public class Merma extends Movimiento{
         super.mostrarDatos();
         System.out.println("Tipo : Merma - Motivo de rechazo: " +motivoRechazo);
     }
+    @Override
+    public void procesar(){
+        apartarProducto();
+    }
 } 

@@ -43,4 +43,8 @@ public class SalidaInventario extends Movimiento {
         }
         this.destino = destino.trim();
     }
+    @Override
+    public void procesar(){
+        ejecutarSalida();
+    }
 }

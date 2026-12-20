@@ -1,3 +1,6 @@
+
+import java.util.ArrayList;
+
 public class Producto_Programacion_IV_CICLO {
 
   
@@ -63,6 +66,41 @@ public class Producto_Programacion_IV_CICLO {
         provLocal.mostrarDatos();
         System.out.println("\n");
         provExpress.mostrarDatos();
+        
+        //Caso 5: Demostracion de polimorfismo y casting
+        System.out.println("\nPOLIMORFISMO Y CASTING");
+        Categoria categoria5 = new Categoria("CAT-05", "Abarrotes", "Productos alimenticios de consumo básico y de primera necesidad");
+        Producto producto5 = new Producto(5, "Aceite vegetal 1L", "Botella de aceite vegetal comestible de 1 litro", "botella", 50, "Optimo", 7.50, 9.50, categoria5);
+        Proveedor proveedor5 = new Proveedor("P005", "Distribuidora de Abarrotes San Juan S.A.C.", "20123456789", "987654321", "Av. Circunvalación 456, Juliaca");        
+        
+        ArrayList<Movimiento> movimientos = new ArrayList<>();
+        movimientos.add(new EntradaInventario(501, "21/12/2026", 20, producto5, proveedor5, "Optimo"));
+        movimientos.add(new SalidaInventario(502, "21/12/2026", 5, producto5, "Area de ventas"));
+        movimientos.add(new Merma(503, "21/12/2026", 2, producto5, "Productos danados durante el almacenamiento"));
+        
+        for (Movimiento movimiento : movimientos){
+            int stockAntes = producto5.getStock();
+            System.out.println("-".repeat(50));
+            System.out.println("Movimiento: " + movimiento.getClass().getSimpleName());
+            System.out.println("-".repeat(50));
+            
+            movimiento.procesar();
+            System.out.println("Stock antes: " + stockAntes);
+            System.out.println("Stock despues: " + producto5.getStock());
+                
+            if (movimiento instanceof EntradaInventario){
+                EntradaInventario entrada5 = (EntradaInventario) movimiento;
+                System.out.println("Proveedor: " + entrada5.getProveedor().getNombreEmpresa());
+            }else if (movimiento instanceof SalidaInventario){
+                SalidaInventario salida5 = (SalidaInventario) movimiento;
+                System.out.println("Destino: " + salida5.getDestino());
+            }else if (movimiento instanceof Merma){
+                Merma merma5 = (Merma) movimiento;
+                System.out.println("Motivo de rechazo: " + merma5.getMotivoRechazo());
+            }
+            
+            System.out.println();
+        }
     }
     
 }

@@ -38,4 +38,8 @@ public class EntradaInventario extends Movimiento{
         super.mostrarDatos();
         System.out.println("Proveedor: " + (proveedor !=null ? proveedor.getNombreEmpresa() : "N/A") +"  Estado verificado: " + estadoVerificado);
     }
+    @Override
+    public void procesar(){
+        procesarEntrada();
+    }
 }
