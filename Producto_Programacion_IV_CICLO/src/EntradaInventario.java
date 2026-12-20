@@ -1,4 +1,4 @@
-public class EntradaInventario extends Movimiento{
+public class EntradaInventario extends Movimiento implements Reportable{
     private Proveedor proveedor;
     private String estadoVerificado;
     
@@ -41,5 +41,21 @@ public class EntradaInventario extends Movimiento{
     @Override
     public void procesar(){
         procesarEntrada();
+    }
+    @Override
+    public boolean validarRegistro(){
+        return producto!=null && proveedor !=null && cantidad>0 && estadoVerificado!=null;
+    }
+    @Override
+    public String generarReporte(){
+        String nombreProveedor="N/A";
+        if(proveedor!=null){
+            nombreProveedor=proveedor.getNombreEmpresa();
+        }
+        String estado="N/A";
+        if(estadoVerificado!=null){
+            estado=estadoVerificado;
+        }
+        return "Reporte Entrada #"+codigo+" - Fecha: "+fecha+" - Proveedor: "+nombreProveedor+ " - Estado: "+estado+ " - Cantidad: "+cantidad;
     }
 }
