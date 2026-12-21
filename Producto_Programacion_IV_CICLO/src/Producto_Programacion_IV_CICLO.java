@@ -44,7 +44,6 @@ public class Producto_Programacion_IV_CICLO {
         Merma mermaHuevos = new Merma(301, "23/10/2026", 1, huevos, "Huevos rotos en el mostrador");
         mermaHuevos.apartarProducto();
         miInventario.registrarMovimiento(mermaHuevos); 
-        System.out.println("Motivo del descarte: " + mermaHuevos.getMotivoRechazo());
         
         //Caso 4: Prueba de error controlado con try-catch
         System.out.println("\nPRUEBA DE VALIDACION (ERROR CONTROLADO)");
