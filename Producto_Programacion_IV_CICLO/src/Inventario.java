@@ -54,6 +54,7 @@ public class Inventario {
                 System.out.println("Codigo: "+produc.getCodigo());
                 System.out.println("Nombre: "+produc.getNombre());
                 System.out.println("Stock: "+produc.getStock());
+                System.out.println("Estado: "+produc.getEstado());
             }
         }
     }
