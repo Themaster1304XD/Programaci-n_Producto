@@ -33,7 +33,7 @@ public class SalidaInventario extends Movimiento implements Reportable {
     @Override
     public void mostrarDatos(){
         super.mostrarDatos();
-        System.out.println("-> Tipo: Salida");
+        System.out.println("Tipo: Salida");
         System.out.println("Destino: "+ destino);
     }
     public String getDestino(){
