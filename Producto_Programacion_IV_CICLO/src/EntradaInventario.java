@@ -49,7 +49,15 @@ public class EntradaInventario extends Movimiento implements Reportable{
     @Override
     public void mostrarDatos(){
         super.mostrarDatos();
-        System.out.println("Proveedor: " + (proveedor !=null ? proveedor.getNombreEmpresa() : "N/A") +"  Estado verificado: " + estadoVerificado);
+        System.out.println("Tipo: Entrada");
+        System.out.println("Proveedor: " + proveedor.getNombreEmpresa());
+        System.out.println("Estado verificado: " + estadoVerificado);
+        
+        if("Optimo".equalsIgnoreCase(estadoVerificado)){
+            System.out.println("Resultado: Mercaderia aceptada");
+        }else{
+            System.out.println("Resultado: Mercaderia rechazada");
+        }
     }
     @Override
     public void procesar(){
