@@ -32,7 +32,6 @@ public class Producto_Programacion_IV_CICLO {
         EntradaInventario entrada = new EntradaInventario(101, "23/10/2026", 10, fideos, provLocal, "Optimo");
         entrada.procesarEntrada();
         miInventario.registrarMovimiento(entrada);
-        System.out.println("Se ingresaron " + entrada.getCantidad() + " unidades de " + fideos.getNombre());
         
         //CASO 2: Un cliente compra huevos (Salida de stock)
         System.out.println("\n REGISTRANDO VENTA (SALIDA)");
