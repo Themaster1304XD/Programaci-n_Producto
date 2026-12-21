@@ -33,6 +33,18 @@ public class Inventario {
         return null;
     }
     
+    public Producto buscarProducto(String nombre){
+        if(nombre == null || nombre.trim().isEmpty()){
+            throw new IllegalArgumentException("El nombre de busqueda no puede estar vacio");
+        }
+        for(Producto produc: listaProducto){
+            if(produc.getNombre().trim().equalsIgnoreCase(nombre.trim())){
+                return produc;
+            }
+        }
+        return null;
+    }
+    
     public void mostrarInventario(){
         if(listaProducto==null || listaProducto.isEmpty()){
             System.out.println("No hay productos registrasdos en el inventario");
