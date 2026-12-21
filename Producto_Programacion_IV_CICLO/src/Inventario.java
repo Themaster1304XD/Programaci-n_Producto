@@ -10,7 +10,7 @@ public class Inventario {
     
     public void registrarProducto(Producto producto){
         if(producto==null){
-            throw new IllegalArgumentException("No se puede registras un producto nulo");
+            throw new IllegalArgumentException("No se puede registrar un producto nulo");
         }
         
         if (buscarProducto(producto.getCodigo()) != null){
