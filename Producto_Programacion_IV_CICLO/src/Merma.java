@@ -15,15 +15,22 @@ public class Merma extends Movimiento{
         this.motivoRechazo = motivoRechazo;
     }
     public void apartarProducto(){
-        if (producto!=null){
-            int nuevoStock=producto.getStock() - getCantidad();
-            if (nuevoStock<0){
-                throw new IllegalArgumentException("El stock no puede ser negativo");
-            }
-            producto.setStock(nuevoStock);
-            producto.setEstado("Merma");
-            System.out.println("Producto "+producto.getNombre() +" apartado por merma");
+        if (producto == null){
+            throw new IllegalArgumentException("La merma no tiene un producto asociado");
         }
+        if(getCantidad() <= 0){
+            throw new IllegalArgumentException("La cantidad de merma debe ser mayor a cero");
+        }
+        if(getCantidad() > producto.getStock()){
+            throw new IllegalArgumentException("La cantidad de merma supera el stock disponible");
+        }
+        int nuevoStock = producto.getStock() - getCantidad();
+        producto.setStock(nuevoStock);
+        System.out.println("Merma registrada exitosamente");
+        System.out.println("Producto: " + producto.getNombre());
+        System.out.println("Cantidad descartada: " + getCantidad());
+        System.out.println("Motivo: " + motivoRechazo);
+        System.out.println("Stock actualizado: " + producto.getStock());
     }
     @Override
     public void mostrarDatos(){
