@@ -27,7 +27,7 @@ public class EntradaInventario extends Movimiento implements Reportable{
         }
     }
     public void procesarEntrada(){
-        if (producto!=null){
+        if (producto == null){
             throw new IllegalArgumentException("La entrada no tiene un producto asociado");
         }
         
