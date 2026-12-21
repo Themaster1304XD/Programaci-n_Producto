@@ -27,10 +27,23 @@ public class EntradaInventario extends Movimiento implements Reportable{
         }
     }
     public void procesarEntrada(){
-        if (producto!=null && "Optimo".equalsIgnoreCase(this.estadoVerificado) ){
+        if (producto!=null){
+            throw new IllegalArgumentException("La entrada no tiene un producto asociado");
+        }
+        
+        if("Optimo".equalsIgnoreCase(estadoVerificado)){
             producto.setStock(producto.getStock() + getCantidad());
-        } else if (producto != null){
-            System.out.println("Mercaderia no agregada al stock vendible por estado: " + estadoVerificado);
+            System.out.println("Entrada registrada exitosamente");
+            System.out.println("Producto: " + producto.getNombre());
+            System.out.println("Cantidad ingresada: " + getCantidad());
+            System.out.println("Stock actualizado: " + producto.getStock());
+        }else{
+            System.out.println("Mercaderia rechazada en recepcion");
+            System.out.println("Producto: " + producto.getNombre());
+            System.out.println("Cantidad rechazada: " + getCantidad());
+            System.out.println("Estado: " + estadoVerificado);
+            System.out.println("Stock sin modificaciones: " + producto.getStock());
+            
         }
     }
     @Override
