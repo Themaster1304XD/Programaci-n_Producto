@@ -26,6 +26,8 @@ public class SalidaInventario extends Movimiento implements Reportable {
         System.out.println("Salida de inventario exitosa");
         System.out.println("Producto: "+producto.getNombre());
         System.out.println("Cantidad retirada: "+this.cantidad);
+        System.out.println("Destino: "+ destino);
+        System.out.println("Stock actualizado: " + producto.getStock());
     }
     
     @Override
